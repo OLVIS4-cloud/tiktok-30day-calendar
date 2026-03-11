@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>30-Day TikTok Content Calendar</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --card: #13131a;
+    --card2: #1a1a24;
+    --accent1: #ff6b6b;
+    --accent2: #ffd93d;
+    --accent3: #6bcbff;
+    --accent4: #a78bfa;
+    --text: #f0eeff;
+    --muted: #7a7a9a;
+    --border: #2a2a3a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* BG grain */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0;
+  }
+
+  header {
+    position: relative; z-index: 1;
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, #16001e 0%, transparent 100%);
+  }
+
+  header .tag {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--accent1), var(--accent4));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.18em;
+    text-transform: uppercase; margin-bottom: 0.75rem;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  header h1 span {
+    background: linear-gradient(135deg, #ff6b6b, #ffd93d, #a78bfa);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  header p {
+    color: var(--muted); font-size: 0.95rem; max-width: 560px; margin: 0 auto 2rem;
+    line-height: 1.6;
+  }
+
+  /* Theme pills */
+  .themes {
+    display: flex; flex-wrap: wrap; gap: 0.6rem;
+    justify-content: center; margin-bottom: 0;
+  }
+
+  .theme-pill {
+    padding: 0.45rem 1.1rem;
+    border-radius: 999px;
+    font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: all 0.2s;
+    letter-spacing: 0.03em;
+  }
+  .theme-pill.all { background: var(--card2); border-color: var(--border); color: var(--text); }
+  .theme-pill.dark { background: rgba(107,203,255,0.1); border-color: var(--accent3); color: var(--accent3); }
+  .theme-pill.poured { background: rgba(255,107,107,0.1); border-color: var(--accent1); color: var(--accent1); }
+  .theme-pill.ungrateful { background: rgba(167,139,250,0.1); border-color: var(--accent4); color: var(--accent4); }
+  .theme-pill.active, .theme-pill:hover { filter: brightness(1.3); transform: scale(1.05); }
+
+  /* Main layout */
+  main { position: relative; z-index: 1; padding: 2.5rem 1.5rem; max-width: 1200px; margin: 0 auto; }
+
+  .stats-bar {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1rem; margin-bottom: 2.5rem;
+  }
+
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.2rem;
+    text-align: center;
+  }
+
+  .stat .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 900;
+    background: linear-gradient(135deg, var(--accent2), var(--accent1));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  .stat .label { color: var(--muted); font-size: 0.75rem; margin-top: 0.2rem; letter-spacing: 0.05em; }
+
+  /* Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1.4rem 1.5rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    border-radius: 18px 18px 0 0;
+  }
+
+  .card.dark-times::before { background: linear-gradient(90deg, var(--accent3), #4a90ff); }
+  .card.poured-out::before { background: linear-gradient(90deg, var(--accent1), #ff9f43); }
+  .card.ungrateful::before { background: linear-gradient(90deg, var(--accent4), #ec4899); }
+
+  .card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); border-color: #3a3a5a; }
+
+  .card-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 0.9rem;
+  }
+
+  .day-badge {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.7rem; font-weight: 600;
+    color: var(--muted); letter-spacing: 0.08em;
+  }
+
+  .theme-badge {
+    font-size: 0.65rem; font-weight: 700;
+    padding: 0.2rem 0.7rem; border-radius: 999px;
+    letter-spacing: 0.06em; text-transform: uppercase;
+  }
+
+  .dark-times .theme-badge { background: rgba(107,203,255,0.12); color: var(--accent3); }
+  .poured-out .theme-badge { background: rgba(255,107,107,0.12); color: var(--accent1); }
+  .ungrateful .theme-badge { background: rgba(167,139,250,0.12); color: var(--accent4); }
+
+  .card-hook {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 700;
+    line-height: 1.35; margin-bottom: 0.75rem;
+    color: var(--text);
+  }
+
+  .card-caption {
+    font-size: 0.82rem; color: var(--muted);
+    line-height: 1.55; margin-bottom: 1rem;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-footer {
+    display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;
+  }
+
+  .hashtag {
+    font-size: 0.68rem; font-weight: 600;
+    color: var(--accent4); letter-spacing: 0.02em;
+  }
+
+  .music-chip {
+    margin-left: auto;
+    font-size: 0.68rem; font-weight: 600;
+    background: rgba(255,217,61,0.1); border: 1px solid rgba(255,217,61,0.3);
+    color: var(--accent2); border-radius: 999px;
+    padding: 0.2rem 0.6rem; white-space: nowrap;
+  }
+
+  /* Modal */
+  .overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.82);
+    z-index: 100; display: flex; align-items: center; justify-content: center;
+    padding: 1rem; opacity: 0; pointer-events: none; transition: opacity 0.25s;
+  }
+
+  .overlay.open { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    max-width: 600px; width: 100%;
+    max-height: 88vh; overflow-y: auto;
+    padding: 2rem;
+    transform: translateY(20px); transition: transform 0.25s;
+    position: relative;
+  }
+
+  .overlay.open .modal { transform: translateY(0); }
+
+  .modal-close {
+    position: absolute; top: 1.2rem; right: 1.2rem;
+    background: var(--card2); border: 1px solid var(--border);
+    color: var(--muted); border-radius: 999px;
+    width: 32px; height: 32px; font-size: 1rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .modal-close:hover { color: var(--text); background: var(--border); }
+
+  .modal-day { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.5rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  .modal-hook {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 900;
+    line-height: 1.25; margin-bottom: 1.2rem;
+  }
+
+  .section-label {
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; margin-top: 1.4rem;
+  }
+
+  .modal-caption {
+    font-size: 0.9rem; line-height: 1.7; color: #ccc;
+    white-space: pre-line;
+  }
+
+  .modal-hashtags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+
+  .modal-hashtag {
+    font-size: 0.75rem; font-weight: 600;
+    color: var(--accent4); background: rgba(167,139,250,0.08);
+    border: 1px solid rgba(167,139,250,0.2);
+    border-radius: 999px; padding: 0.25rem 0.7rem;
+  }
+
+  .music-box {
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1rem 1.2rem; margin-top: 0.5rem;
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+
+  .music-icon { font-size: 1.8rem; flex-shrink: 0; }
+
+  .music-info .title { font-weight: 700; font-size: 0.9rem; color: var(--accent2); }
+  .music-info .artist { font-size: 0.8rem; color: var(--muted); margin-top: 0.1rem; }
+  .music-info .vibe { font-size: 0.75rem; color: #aaa; margin-top: 0.4rem; line-height: 1.5; }
+
+  .cta-box {
+    background: linear-gradient(135deg, rgba(255,107,107,0.08), rgba(167,139,250,0.08));
+    border: 1px solid var(--border); border-radius: 14px;
+    padding: 1rem 1.2rem; margin-top: 0.5rem;
+    font-size: 0.85rem; line-height: 1.6; color: #ccc;
+  }
+
+  .cta-box strong { color: var(--accent1); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  @media (max-width: 600px) {
+    .stats-bar { grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+    .stat .num { font-size: 1.4rem; }
+    .grid { grid-template-columns: 1fr; }
+    header { padding: 2rem 1rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="tag">🔥 TikTok Growth Strategy</div>
+  <h1>Your <span>30-Day</span> Content Plan</h1>
+  <p>Motivational life coach content built to go viral — warm, relatable, emotionally magnetic. Tap any day to see the full post.</p>
+  <div class="themes" id="filterBar">
+    <button class="theme-pill all active" onclick="filter('all')">All 30 Days</button>
+    <button class="theme-pill dark" onclick="filter('dark-times')">💙 Dark Times</button>
+    <button class="theme-pill poured" onclick="filter('poured-out')">❤️ Poured Out</button>
+    <button class="theme-pill ungrateful" onclick="filter('ungrateful')">💜 Ungrateful Friends</button>
+  </div>
+</header>
+
+<main>
+  <div class="stats-bar">
+    <div class="stat"><div class="num">30</div><div class="label">Days of Content</div></div>
+    <div class="stat"><div class="num">3</div><div class="label">Core Themes</div></div>
+    <div class="stat"><div class="num">1M+</div><div class="label">Views Target / Day</div></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<!-- Modal -->
+<div class="overlay" id="overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeOverlay()">✕</button>
+    <div class="modal-day" id="m-day"></div>
+    <div class="modal-hook" id="m-hook"></div>
+    <div class="section-label">📝 Caption Script</div>
+    <div class="modal-caption" id="m-caption"></div>
+    <div class="section-label">🏷️ Hashtags</div>
+    <div class="modal-hashtags" id="m-tags"></div>
+    <div class="section-label">🎵 Music Suggestion</div>
+    <div class="music-box">
+      <div class="music-icon">🎶</div>
+      <div class="music-info">
+        <div class="title" id="m-song"></div>
+        <div class="artist" id="m-artist"></div>
+        <div class="vibe" id="m-vibe"></div>
+      </div>
+    </div>
+    <div class="section-label">💬 Engagement CTA</div>
+    <div class="cta-box" id="m-cta"></div>
+  </div>
+</div>
+
+<script>
+const MUSIC = [
+  { song: "Use Me – Emotional Piano (TikTok Trending)", artist: "Royalty-Free / Trending Audio", vibe: "Soft piano build. Perfect under a voiceover about feeling used. Starts quiet, swell at the emotional peak." },
+  { song: "Turning Page – Sleeping At Last", artist: "Sleeping At Last", vibe: "Airy, cinematic, hopeful. Works for healing and dark-times content. Let it breathe under your words." },
+  { song: "Heavy – Brent Faiyaz", artist: "Brent Faiyaz", vibe: "Slow R&B mood. Ideal for the 'poured out' posts. Sounds like exhaustion and love at the same time." },
+  { song: "Liability – Lorde", artist: "Lorde", vibe: "Vulnerable and raw. Pairs with loneliness and 'dark times' content. Very emotional hook." },
+  { song: "Dark Red – Steve Lacy", artist: "Steve Lacy", vibe: "Dreamy, introspective. Works beautifully for companion / feeling loved content." },
+  { song: "Waterfall (TikTok Remix)", artist: "Trending Audio", vibe: "Emotional piano TikTok original. High engagement audio. Stitch & duet friendly." },
+  { song: "Heather – Conan Gray", artist: "Conan Gray", vibe: "Wistful and aching. Perfect for unappreciated friends who gave their best." },
+  { song: "Easy On Me – Adele", artist: "Adele", vibe: "Powerful and universal. Best for posts about grace, forgiveness, and loyalty." },
+  { song: "Ghost – Justin Bieber", artist: "Justin Bieber", vibe: "Warm and melancholy. For posts about missing people who forgot you." },
+  { song: "Exhale – Sabrina Carpenter", artist: "Sabrina Carpenter", vibe: "Light, releasing. Use for posts about letting go of ungrateful people." },
+];
+
+const TAGS_DARK = ["#friendshipgoals","#darkdays","#mentalhealthmatters","#youarenotalone","#fyp","#foryoupage","#emotionalhealing","#consistency","#selflove","#tiktokcoach"];
+const TAGS_POURED = ["#overgivers","#giveandtake","#unappreciated","#boundariesarelove","#fyp","#foryoupage","#burnout","#peoplepleasers","#lifecoach","#emotionalintelligence"];
+const TAGS_UNGRATEFUL = ["#ungrateful","#karma","#forgottenkinds","#dontburnbridges","#fyp","#foryoupage","#lifecoach","#growthmindset","#youllneedthem","#realfriends"];
+
+const posts = [
+  // WEEK 1: Dark Times
+  { day:1, theme:"dark-times", themeLabel:"Dark Times", hook:"If you're going through it right now — this is for you.", caption:`Hey. I see you.\n\nYou didn't ask to feel this heavy. You didn't plan to wake up and feel like the walls were closing in. But here you are — and you're still showing up.\n\nThat's not weakness. That's one of the bravest things a human being can do.\n\nDark seasons don't last forever. But they do shape you in ways the good seasons never could. Keep going.`, tags: TAGS_DARK, music: MUSIC[1], cta: `<strong>Drop a 🖤 in the comments</strong> if you needed to hear this today. Let's make sure nobody scrolls past this feeling alone.` },
+  { day:2, theme:"dark-times", themeLabel:"Dark Times", hook:"The loneliest feeling? Needing people and watching them disappear.", caption:`You know what nobody talks about enough?\n\nHow lonely it feels to reach out — and get nothing back.\n\nHow hard it is to keep showing up for friendships that feel one-sided. How exhausting it is to pour from a cup that no one ever refills.\n\nYou deserve consistent people. People who check on you not just when they need something. People who stay.\n\nIf no one's told you today — you matter. Your presence matters.`, tags: TAGS_DARK, music: MUSIC[3], cta: `<strong>Tag a friend</strong> who always checks on you. Let them know they're appreciated. 💙` },
+  { day:3, theme:"dark-times", themeLabel:"Dark Times", hook:"You don't need 10 friends. You need 1 consistent one.", caption:`Let me tell you something that took me years to understand.\n\nA crowd of inconsistent people will leave you lonelier than being by yourself.\n\nYou need one person. One. Who calls just because. Who shows up. Who doesn't disappear when life gets hard.\n\nIf you have that person — tell them today. And if you don't? Keep reading my page. I'll be your reminder that you're worth that kind of love.`, tags: TAGS_DARK, music: MUSIC[4], cta: `<strong>Comment "ME"</strong> if you're someone's consistent person. And "NEEDED" if you're still looking for yours. 💙` },
+  { day:4, theme:"poured-out", themeLabel:"Poured Out", hook:"You give and give and give. When does someone give back to YOU?", caption:`I want to talk to the giver in the room.\n\nThe one who shows up for everyone else's emergencies but cries alone at 2am.\nThe one who fixes friendships but has no one fixing theirs.\nThe one who has given so much — they've forgotten what it feels like to receive.\n\nHear me: your kindness is not weakness. But you are allowed to need something back.\n\nYou are allowed to say — I'm tired. I need support too.`, tags: TAGS_POURED, music: MUSIC[2], cta: `<strong>Share this</strong> with the giver in your life who needs to hear this today. ❤️` },
+  { day:5, theme:"poured-out", themeLabel:"Poured Out", hook:"You carried them. Did they ever carry you?", caption:`Some friendships have a quiet imbalance that nobody talks about.\n\nYou were there for their breakups. Their job losses. Their family drama. Their 3am spirals.\n\nAnd when yours came? Silence.\n\nThat silence is heavy. And you have every right to grieve it.\n\nBut also — that silence tells you something. It tells you who was a season and who was supposed to be a lifetime.`, tags: TAGS_POURED, music: MUSIC[6], cta: `<strong>Comment "REAL"</strong> if you've felt this. Let's normalize talking about one-sided friendships. ❤️` },
+  { day:6, theme:"ungrateful", themeLabel:"Ungrateful Friends", hook:"They forgot you helped build them. But you haven't forgotten.", caption:`There's a particular pain in watching someone thrive — knowing you were part of what got them there — and realizing they've completely forgotten you.\n\nNo thank you. No acknowledgment. Just… gone.\n\nHere's what I want you to know: their forgetting doesn't erase what you did. It doesn't erase who you are. Their ingratitude is a reflection of them — not your worth.`, tags: TAGS_UNGRATEFUL, music: MUSIC[7], cta: `<strong>Drop a 💜</strong> if you've built someone up who never looked back. You're not alone.` },
+  { day:7, theme:"ungrateful", themeLabel:"Ungrateful Friends", hook:"They'll remember you when they need you again. Watch.", caption:`Pay attention to this.\n\nThe people who forget your kindness the moment they're comfortable will remember you the second things fall apart again.\n\nAnd here's the grace and the boundary in one breath:\n\nYou can forgive without opening the door again. You can wish someone well from a distance. You don't owe access to everyone you've forgiven.`, tags: TAGS_UNGRATEFUL, music: MUSIC[9], cta: `<strong>Save this post</strong> for the moment you need a reminder of your worth. 💜` },
+
+  // WEEK 2
+  { day:8, theme:"dark-times", themeLabel:"Dark Times", hook:"Being sad doesn't make you weak. It makes you human.", caption:`I see this myth everywhere — that struggling means failing. That needing help is embarrassing.\n\nNo. Absolutely not.\n\nThe most emotionally strong people I know are the ones who learned to sit with their pain — and still choose to get up.\n\nYou are not broken. You are processing. Give yourself the grace you'd give your best friend.`, tags: TAGS_DARK, music: MUSIC[0], cta: `<strong>Drop "GRACE"</strong> in the comments if you needed this reminder today. 💙` },
+  { day:9, theme:"dark-times", themeLabel:"Dark Times", hook:"A message to anyone who feels like a burden.", caption:`You are not a burden.\n\nSay that slowly if you need to.\n\nThe people who love you — really love you — they don't count the times you've needed them. They don't keep score. They just show up.\n\nAnd if the people around you made you feel like too much? That's not about your size. That's about their capacity.`, tags: TAGS_DARK, music: MUSIC[3], cta: `<strong>Tag someone</strong> who has never made you feel like a burden. They deserve to hear it. 💙` },
+  { day:10, theme:"poured-out", themeLabel:"Poured Out", hook:"Burnout from giving too much is real. Your body is keeping score.", caption:`Nobody warns you about emotional burnout from over-giving in friendships.\n\nThe exhaustion. The resentment creeping in. The way you start canceling plans because you have nothing left to give.\n\nThat's not you being a bad friend. That's your nervous system begging you to refill.\n\nRecovery starts with one boundary. One "I can't today." One moment of choosing yourself.`, tags: TAGS_POURED, music: MUSIC[2], cta: `<strong>Comment "REFILLING"</strong> if you're in your boundary-setting era. This community sees you. ❤️` },
+  { day:11, theme:"poured-out", themeLabel:"Poured Out", hook:"The ones who give the most often receive the least. Why?", caption:`Because givers are safe. People know you'll show up. They know you won't reject them. They know you'll absorb the weight.\n\nAnd they take advantage of that — not always on purpose. But they do.\n\nYou deserve someone who actively thinks about YOU. Who wonders how you're doing before you ask. Who gives without being prompted.`, tags: TAGS_POURED, music: MUSIC[6], cta: `<strong>Share this</strong> with a giver who needs to hear that their needs matter too. ❤️` },
+  { day:12, theme:"ungrateful", themeLabel:"Ungrateful Friends", hook:"Imagine forgetting who prayed for you when you had nothing.", caption:`There are people walking around in blessings that other people cried over on their behalf.\n\nAnd somehow — they've forgotten. Or chosen to forget.\n\nI'm not saying hold it over them. I'm saying remember the character of those who were there. That history is information. Use it wisely.`, tags: TAGS_UNGRATEFUL, music: MUSIC[8], cta: `<strong>Drop "AMEN"</strong> if you know this feeling. 💜 Share if someone needs to hear this.` },
+  { day:13, theme:"ungrateful", themeLabel:"Ungrateful Friends", hook:"People who forget your kindness will remember it when it's gone.", caption:`The moment you stop being available — watch how fast your name is back in their mouth.\n\nSuddenly they'll remember all the things you did. All the times you showed up.\n\nThis isn't about revenge. It's about understanding that your consistency has value. People rarely appreciate water until the well runs dry.`, tags: TAGS_UNGRATEFUL, music: MUSIC[9], cta: `<strong>Comment "WELL"</strong> if this hit home. And share so someone else knows their value today. 💜` },
+  { day:14, theme:"dark-times", themeLabel:"Dark Times", hook:"Rest is not giving up. It is how you survive.", caption:`You don't have to earn rest. You don't have to be productive to deserve peace.\n\nSometimes the most courageous thing you can do is lie down. Breathe. Let the world spin without you for a moment.\n\nYou cannot pour from empty. And you cannot heal in survival mode.\n\nRest is resistance. Rest is wisdom. Rest is allowed.`, tags: TAGS_DARK, music: MUSIC[1], cta: `<strong>Save this</strong> and read it the next time guilt creeps in when you need rest. 💙 You deserve it.` },
+
+  // WEEK 3
+  { day:15, theme:"poured-out", themeLabel:"Poured Out", hook:"Not everyone who takes from you is trying to drain you. Some are just lost.", caption:`I want to give some grace here — because not every taker knows they're taking.\n\nSome people were never taught to give. They grew up in environments where love was scarce, one-sided, transactional.\n\nThat doesn't mean you have to stay. But it does mean you can release them without bitterness.\n\nGrace for them. Boundaries for you. Peace for both.`, tags: TAGS_POURED, music: MUSIC[7], cta: `<strong>Comment "GRACE"</strong> if you're choosing peace over bitterness today. ❤️` },
+  { day:16, theme:"dark-times", themeLabel:"Dark Times", hook:"The friend who's always 'fine' is usually the one drowning.", caption:`Check on your strong friend. The one who always has the answers. The one who shows up for everyone.\n\nBecause behind that strength is often a person who has cried alone more times than you know. Who has held it together because they didn't know if they were allowed to fall apart.\n\nText them. Call them. Don't wait for a signal.`, tags: TAGS_DARK, music: MUSIC[4], cta: `<strong>Tag your strong friend</strong> right now. This post might just be the check-in they needed. 💙` },
+  { day:17, theme:"ungrateful", themeLabel:"Ungrateful Friends", hook:"Some lessons cost you people. That's okay.", caption:`Not every goodbye is a loss.\n\nSome people leaving your life is the answer to a prayer you didn't know how to pray. Their exit makes room for something better — people who choose you consistently, who value you fully.\n\nLet them go. And let the space that's left be filled with intention.`, tags: TAGS_UNGRATEFUL, music: MUSIC[5], cta: `<strong>Comment "SPACE"</strong> if you're making room for better. Share this with someone going through a friendship loss. 💜` },
+  { day:18, theme:"poured-out", themeLabel:"Poured Out", hook:"Loving people well does NOT mean loving yourself last.", caption:`This is for the ones who were taught that self-sacrifice is the highest form of love.\n\nIt's not. Sustainable love starts with a full cup. You cannot keep giving what you don't have.\n\nLoving yourself first is not selfish. It's how you stay. It's how you remain someone who can give at all.`, tags: TAGS_POURED, music: MUSIC[0], cta: `<strong>Drop "FULL CUP"</strong> in the comments if you're committing to refilling yourself first. ❤️` },
+  { day:19, theme:"dark-times", themeLabel:"Dark Times", hook:"Healing isn't linear. Some days you'll slide back. Keep going anyway.", caption:`You did the work. You were doing better. And then — something triggered it. An old memory. A song. A moment.\n\nAnd suddenly you were right back there.\n\nThat is not failure. That is how healing works. It spirals — not straight up.\n\nYou are allowed to have a hard day inside your healing journey. Just don't unpack and live there.`, tags: TAGS_DARK, music: MUSIC[3], cta: `<strong>Drop "SPIRAL"</strong> if you've been in the spiral but kept going. We celebrate that here. 💙` },
+  { day:20, theme:"ungrateful", themeLabel:"Ungrateful Friends", hook:"You helped them get the job, the glow-up, the healing. They moved on without you.", caption:`And that hurt is valid. Let's not skip over that.\n\nYou invested time. Energy. Real love. You believed in them when they didn't believe in themselves.\n\nAnd somewhere along the way, success changed them. Or revealed them.\n\nEither way — you didn't lose. You planted seeds that grew. Even if they forgot who watered them — the fruit is still yours to point to.`, tags: TAGS_UNGRATEFUL, music: MUSIC[7], cta: `<strong>Comment "PLANTED"</strong> if you've been the unseen gardener in someone's story. 💜` },
+  { day:21, theme:"poured-out", themeLabel:"Poured Out", hook:"There are people who will only show up if YOU show up first. Every. Single. Time.", caption:`It's subtle. Easy to miss at first.\n\nBut eventually you notice: you're always the one texting first. Initiating plans. Asking how they are.\n\nAnd when you stop — so do they.\n\nThat is not a friendship. That is a convenience. And you deserve someone who wants you, not just someone who accepts you when you appear.`, tags: TAGS_POURED, music: MUSIC[2], cta: `<strong>Share this</strong> with anyone who needs permission to stop initiating first. ❤️ You've done enough.` },
+
+  // WEEK 4
+  { day:22, theme:"dark-times", themeLabel:"Dark Times", hook:"To anyone who felt invisible this week — I see you.", caption:`There are moments in life when you scream into the void and hear nothing back. When you feel like a ghost moving through your own story.\n\nI want to be the voice that says — you are here. You matter. Your presence changes rooms even when no one tells you.\n\nYou are not invisible. You are unseen by the wrong people.`, tags: TAGS_DARK, music: MUSIC[1], cta: `<strong>Drop a 🌊</strong> if you felt this. Share widely — someone needs this today. 💙` },
+  { day:23, theme:"ungrateful", themeLabel:"Ungrateful Friends", hook:"They burned the bridge. But they'll come back needing to cross it.", caption:`Here's something nobody warns you about: ungrateful people often return.\n\nNot to apologize. Not to repay. But because they need something again.\n\nYou are not obligated to rebuild what they destroyed. You can be kind from a distance. Forgiveness doesn't require a welcome mat.`, tags: TAGS_UNGRATEFUL, music: MUSIC[9], cta: `<strong>Comment "BRIDGE"</strong> if you've lived this. Share so someone knows they have a choice. 💜` },
+  { day:24, theme:"poured-out", themeLabel:"Poured Out", hook:"Being unappreciated by the wrong people is not a sign to stop giving. It's a sign to redirect.", caption:`Your gift for love and support is not the problem.\n\nThe recipients were wrong.\n\nDon't let the wrong people teach you that your kindness is worthless. Don't let their ingratitude close your heart.\n\nInstead — redirect. Find the people who know how to receive love. They're out there. And they're looking for someone like you.`, tags: TAGS_POURED, music: MUSIC[5], cta: `<strong>Tag someone</strong> who redirected their kindness to better people and found their people. Celebrate them! ❤️` },
+  { day:25, theme:"dark-times", themeLabel:"Dark Times", hook:"What if I told you the dark season has a purpose?", caption:`I know that sounds like a cliché. I know when you're in it, "it has a purpose" sounds hollow.\n\nBut look back. Think of the hardest thing you've survived.\n\nDid it shape something in you? Did it expose something that needed exposing? Did it redirect you somewhere better?\n\nDark seasons are not detours. They are part of the route.`, tags: TAGS_DARK, music: MUSIC[1], cta: `<strong>Comment your year</strong> when things shifted for you. Let's build each other up in the comments. 💙` },
+  { day:26, theme:"ungrateful", themeLabel:"Ungrateful Friends", hook:"A humble reminder: you will need people tomorrow that you're ignoring today.", caption:`This one is for anyone who may be the ungrateful one in someone's story.\n\nThe road is long. Circumstances shift. The person you're taking for granted today might be the only door still open for you tomorrow.\n\nAppreciate people now. Say thank you now. Show up now. Don't wait until you need them to remember them.`, tags: TAGS_UNGRATEFUL, music: MUSIC[8], cta: `<strong>Share this</strong> with someone who needs this reminder. Sometimes the message is a mirror. 💜` },
+  { day:27, theme:"poured-out", themeLabel:"Poured Out", hook:"You've held so many people together. Who's holding you?", caption:`I want to ask you something real today.\n\nWho holds YOU when you're falling apart?\nWho calls YOU to check in?\nWho fights for YOUR peace the way you fight for everyone else's?\n\nIf the answer is nobody — it's time. Time to ask. Time to find. Time to let someone in.\n\nYou weren't designed to carry everything alone.`, tags: TAGS_POURED, music: MUSIC[0], cta: `<strong>Drop "HELD"</strong> if someone came to mind who holds you. Tag them. ❤️ Or drop "LEARNING" if you're just starting to let people in.` },
+  { day:28, theme:"dark-times", themeLabel:"Dark Times", hook:"It's okay to need more love than most people know how to give.", caption:`Some of us need more reassurance. More check-ins. More consistency.\n\nAnd we were made to feel like that was too much.\n\nIt's not. It is not too much to want to feel loved consistently. To want someone who stays. To want friendship that feels safe.\n\nYou are not high maintenance. You are someone who knows what they need. That's wisdom, not weakness.`, tags: TAGS_DARK, music: MUSIC[4], cta: `<strong>Comment "NOT TOO MUCH"</strong> if you've ever been made to feel like your love language was a burden. We're rewriting that narrative today. 💙` },
+
+  // Final 2
+  { day:29, theme:"poured-out", themeLabel:"Poured Out", hook:"To the friend who almost gave up on giving love — don't.", caption:`I know you've been burned. I know you've shown up and been met with silence. I know your kindness has been mistaken for weakness and your loyalty has been taken for granted.\n\nBut your ability to love deeply — that is rare. That is a gift the world needs.\n\nDon't let the wrong people take that from you. Protect it. Redirect it. Keep it alive.`, tags: TAGS_POURED, music: MUSIC[6], cta: `<strong>Share this</strong> with the giver who almost closed their heart. They need to know the world still needs them. ❤️` },
+  { day:30, theme:"dark-times", themeLabel:"Dark Times", hook:"Day 30. You made it through this month. And you'll make it through what's coming.", caption:`If you've been following this journey — thank you. Genuinely.\n\nWe talked about dark seasons. About pouring yourself out. About people who forgot you. About loneliness and loyalty and love.\n\nAnd through all of it, one thing was true every single day: you deserved better. You still do. And you are going to find it.\n\nKeep showing up. For yourself first — then for the world.\n\nI'll be here. Every day. 💙`, tags: ["#day30","#journey","#consistency","#fyp","#emotionalhealing","#lifecoach","#foryoupage","#gratitude","#selfworth","#keepgoing"], music: MUSIC[1], cta: `<strong>Follow for more daily content</strong> — drop "DAY 30" in the comments if you've been here from the start. Let's celebrate how far you've come. 💙🔥` },
+];
+
+let current = null;
+let activeFilter = 'all';
+
+function filter(theme) {
+  activeFilter = theme;
+  document.querySelectorAll('.theme-pill').forEach(p => p.classList.remove('active'));
+  event.target.classList.add('active');
+  renderGrid();
+}
+
+function renderGrid() {
+  const grid = document.getElementById('grid');
+  const filtered = activeFilter === 'all' ? posts : posts.filter(p => p.theme === activeFilter);
+  grid.innerHTML = filtered.map(p => `
+    <div class="card ${p.theme}" onclick="openModal(${p.day})">
+      <div class="card-header">
+        <div class="day-badge">DAY ${p.day}</div>
+        <div class="theme-badge">${p.themeLabel}</div>
+      </div>
+      <div class="card-hook">"${p.hook}"</div>
+      <div class="card-caption">${p.caption.replace(/\n/g,' ')}</div>
+      <div class="card-footer">
+        ${p.tags.slice(0,3).map(t => `<span class="hashtag">${t}</span>`).join('')}
+        <div class="music-chip">🎵 ${p.music.song.split('–')[0].trim()}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openModal(day) {
+  const p = posts.find(x => x.day === day);
+  document.getElementById('m-day').textContent = `Day ${p.day} of 30 · ${p.themeLabel}`;
+  document.getElementById('m-hook').textContent = `"${p.hook}"`;
+  document.getElementById('m-caption').textContent = p.caption;
+  document.getElementById('m-tags').innerHTML = p.tags.map(t => `<span class="modal-hashtag">${t}</span>`).join('');
+  document.getElementById('m-song').textContent = p.music.song;
+  document.getElementById('m-artist').textContent = p.music.artist;
+  document.getElementById('m-vibe').textContent = p.music.vibe;
+  document.getElementById('m-cta').innerHTML = p.cta;
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeOverlay() {
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('overlay')) closeOverlay();
+}
+
+renderGrid();
+</script>
+</body>
+</html>
